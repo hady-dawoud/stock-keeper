@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "stock-keeper-local",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-08-08",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stock-keeper-local",
+      "database_id": "00000000-0000-0000-0000-000000000001"
+    }
+  ],
+  "env": {
+    "staging": {
+      "name": "stock-keeper-staging",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "stock-keeper-staging",
+          "database_id": "acabdbce-65e6-4011-89cf-ed8b90a57789"
+        }
+      ]
+    },
+    "production": {
+      "name": "stock-keeper-production",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "stock-keeper-production",
+          "database_id": "00000000-0000-0000-0000-000000000003"
+        }
+      ]
+    }
+  }
+}
