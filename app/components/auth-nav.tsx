@@ -49,7 +49,7 @@ export default function AuthNav({ csrfToken, displayName, locale, labels }: Auth
   return (
     <div className="flex flex-col items-end gap-2">
       <button
-        className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
+        className="min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
         disabled={pending}
         onClick={signOut}
         type="button"

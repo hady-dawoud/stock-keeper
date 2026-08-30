@@ -17,7 +17,9 @@ As of 2026-08-31, the staging Worker at `https://stock-keeper-staging.stock-keep
 
 The live home, login, catalog, and inventory pages were inspected. Public pages exposed the English/Arabic toggle; changing to Arabic persisted across reloads, translated the visible page text, and applied right-to-left document direction. The unauthenticated catalog and inventory pages showed their sign-in gate. Authenticated catalog and inventory mutations were not exercised in this browser audit because no authenticated browser session was used.
 
-The implementation updates verified in source and reflected in staging are:
+The following mobile usability changes are currently in the local source and have not been deployed to staging yet: inventory leads with stock cards and in-page shortcuts, transaction history uses readable cards on narrow screens, catalog product forms are collapsed until selected, and form controls use phone-sized tap targets. Desktop inventory tables remain available at wider breakpoints.
+
+The implementation updates verified in source and reflected in the deployed baseline are:
 
 - `0004_two_place_inventory.sql` — warehouse and market balances, transfer-aware ledger types, optional expiry dates, and rebuilt balance/immutability triggers.
 - `lib/inventory/service.ts` and `app/inventory/page.tsx` — two-place stock display, movement location, expiry input/display, and the current movement rules.

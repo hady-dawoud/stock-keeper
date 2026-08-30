@@ -22,17 +22,17 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const nextPath = safeNextPath(queryMessage(params.next) ?? "/");
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-4 py-8 sm:px-6 sm:py-16">
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
           {t(locale, "login.kicker")}
         </p>
         <LocaleToggle locale={locale} nextPath="/login" />
       </div>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950">
+      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
         {t(locale, "login.title")}
       </h1>
-      <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">
+      <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
         {t(locale, "login.body")}
       </p>
       <LoginForm locale={locale} nextPath={nextPath} />

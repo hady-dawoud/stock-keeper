@@ -49,30 +49,32 @@ export default function LoginForm({ locale, nextPath }: LoginFormProps) {
   }
 
   return (
-    <form className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onSubmit={onSubmit}>
+    <form className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6" onSubmit={onSubmit}>
       {error ? <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p> : null}
-      <label className="block text-sm font-medium text-slate-700">
+      <label className="block text-sm font-medium text-slate-700" htmlFor="login-email">
         {t(locale, "login.email")}
         <input
           autoComplete="email"
-          className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5"
+          className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base sm:text-sm"
+          id="login-email"
           name="email"
           required
           type="email"
         />
       </label>
-      <label className="block text-sm font-medium text-slate-700">
+      <label className="block text-sm font-medium text-slate-700" htmlFor="login-password">
         {t(locale, "login.password")}
         <input
           autoComplete="current-password"
-          className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5"
+          className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base sm:text-sm"
+          id="login-password"
           name="password"
           required
           type="password"
         />
       </label>
       <button
-        className="rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="min-h-12 w-full rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto"
         disabled={pending}
         type="submit"
       >

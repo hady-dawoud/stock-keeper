@@ -12,6 +12,7 @@ Stock Keeper is a small family inventory application for exactly two active acco
 - Protected inventory with two balances per product (warehouse / market), types In-Stock, In-Market, Sold, Returned, Lost, Expired, and Adjustment, optional expiry, corrections, and ledger history.
 - English / Arabic UI toggle via cookie; product names stay as entered.
 - Cairo (`Africa/Cairo`) display and input timezone; timestamps are stored as UTC ISO strings. Expiry is a calendar date as typed.
+- Mobile-first browsing: inventory stock cards appear before the entry form, movement and history have in-page shortcuts, the ledger becomes readable cards on phones, and product editing is collapsed until opened in the catalog.
 - No SKU field, payments, accounting, customers, invoices, revenue, email, analytics, or public registration.
 
 The detailed implementation and operations reference is [docs/project-reference.md](docs/project-reference.md).

@@ -8,8 +8,8 @@ type LocaleToggleProps = {
 
 function localeButtonClass(active: boolean) {
   return active
-    ? "rounded-md bg-slate-950 px-3 py-1.5 text-xs font-semibold text-white"
-    : "rounded-md px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-950";
+    ? "min-h-10 rounded-md bg-slate-950 px-3 py-1.5 text-xs font-semibold text-white"
+    : "min-h-10 rounded-md px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-950";
 }
 
 export default function LocaleToggle({ locale, nextPath }: LocaleToggleProps) {
