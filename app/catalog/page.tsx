@@ -56,10 +56,10 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-4 py-5 sm:px-6 sm:py-12">
-      <header className="border-b border-slate-200 pb-5 sm:pb-8">
+      <header className="relative border-b border-indigo-200 pb-5 before:absolute before:-top-5 before:start-0 before:h-1 before:w-24 before:rounded-full before:bg-indigo-500 sm:pb-8">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 sm:text-sm">{t(locale, "brand.name")}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700 sm:text-sm">{t(locale, "brand.name")}</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 sm:mt-3 sm:text-4xl">{t(locale, "catalog.title")}</h1>
             <p className="mt-2 truncate text-sm text-slate-600">{t(locale, "auth.signedInAs", { name: user.displayName, role: roleLabel(locale, user.role) })}</p>
           </div>
@@ -80,7 +80,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
           <AuthNav csrfToken={csrfToken} displayName={user.displayName} locale={locale} />
         </div>
         <nav aria-label={t(locale, "catalog.title")} className="mt-4 grid grid-cols-2 gap-2 sm:hidden">
-          <a className="rounded-xl bg-emerald-600 px-3 py-3 text-center text-sm font-semibold text-white" href="#add-product">{t(locale, "catalog.addProduct")}</a>
+          <a className="rounded-xl bg-indigo-600 px-3 py-3 text-center text-sm font-semibold text-white shadow-sm shadow-indigo-200" href="#add-product">{t(locale, "catalog.addProduct")}</a>
           <a className="rounded-xl border border-slate-300 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-700" href="#products">{t(locale, "catalog.products")}</a>
         </nav>
       </header>
@@ -97,13 +97,13 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
           <button className="mt-4 min-h-12 w-full rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-medium text-white sm:w-auto" type="submit">{t(locale, "catalog.addCategory")}</button>
         </form>
 
-        <form action={createProductAction} className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-6" id="add-product">
+        <form action={createProductAction} className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm shadow-indigo-100/70 sm:p-6" id="add-product">
           <input name="csrfToken" type="hidden" value={csrfToken} />
           <h2 className="text-lg font-semibold text-slate-950 sm:text-xl">{t(locale, "catalog.addProduct")}</h2>
           <label className="mt-5 block text-sm font-medium text-slate-700">{t(locale, "catalog.name")}<input className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base sm:text-sm" name="name" required maxLength={160} /></label>
           <label className="mt-4 block text-sm font-medium text-slate-700">{t(locale, "catalog.category")}<select className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base sm:text-sm" name="categoryId" required defaultValue=""><option disabled value="">{t(locale, "catalog.chooseCategory")}</option>{catalog.categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
           <label className="mt-4 block text-sm font-medium text-slate-700">{t(locale, "catalog.description")}<textarea className="mt-2 min-h-24 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base sm:text-sm" name="description" maxLength={2_000} /></label>
-          <button className="mt-4 min-h-12 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto" disabled={catalog.categories.length === 0} type="submit">{t(locale, "catalog.addProduct")}</button>
+          <button className="mt-4 min-h-12 w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto" disabled={catalog.categories.length === 0} type="submit">{t(locale, "catalog.addProduct")}</button>
         </form>
       </section>
 

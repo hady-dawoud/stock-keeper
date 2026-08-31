@@ -278,7 +278,7 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-4 py-5 sm:px-6 sm:py-12">
-      <header className="border-b border-slate-200 pb-5 sm:pb-8">
+      <header className="relative border-b border-emerald-200 pb-5 before:absolute before:-top-5 before:start-0 before:h-1 before:w-24 before:rounded-full before:bg-emerald-500 sm:pb-8">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 sm:text-sm">{t(locale, "brand.name")}</p>
@@ -302,7 +302,7 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
           <AuthNav csrfToken={csrfToken} displayName={authContext.user.displayName} locale={locale} />
         </div>
         <nav aria-label={t(locale, "inventory.title")} className="mt-4 grid grid-cols-2 gap-2 sm:hidden">
-          <a className="rounded-xl bg-emerald-600 px-3 py-3 text-center text-sm font-semibold text-white" href="#stock">{t(locale, "inventory.currentStock")}</a>
+          <a className="rounded-xl bg-emerald-600 px-3 py-3 text-center text-sm font-semibold text-white shadow-sm shadow-emerald-200" href="#stock">{t(locale, "inventory.currentStock")}</a>
           <a className="rounded-xl border border-slate-300 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-700" href="#record">{t(locale, "inventory.recordMovement")}</a>
         </nav>
       </header>
