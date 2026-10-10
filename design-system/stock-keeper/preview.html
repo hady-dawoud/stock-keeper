@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Keeper — design preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --slate: #334155;
+      --quiet: #475569;
+      --paper: #f8fafc;
+      --sheet: #ffffff;
+      --wash: #f2f3f4;
+      --line: #e6e8ea;
+      --green: #059669;
+      --green-hover: #047857;
+      --on-green: #000000;
+      --up: #047857;
+      --down: #dc2626;
+      --font: "Noto Sans", "Noto Sans Arabic", ui-sans-serif, sans-serif;
+      --motion: 200ms ease;
+      color-scheme: light;
+    }
+
+    [dir="rtl"] { --font: "Noto Sans Arabic", "Noto Sans", ui-sans-serif, sans-serif; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #dfe6ee;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, a, summary { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--slate);
+      outline-offset: 2px;
+    }
+    h1, h2, h3, p { margin: 0; }
+    .skip {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: 12px;
+      z-index: 5;
+      transform: translateY(-160%);
+      background: var(--sheet);
+      color: var(--ink);
+      padding: 8px 12px;
+      text-decoration: none;
+    }
+    .skip:focus { transform: none; }
+
+    .review {
+      background: var(--slate);
+      color: #fff;
+    }
+    .review-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .review p { max-width: 70ch; font-size: 0.8125rem; line-height: 1.45; }
+    .review nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .review a {
+      color: #fff;
+      text-decoration: none;
+      min-height: 44px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: background var(--motion);
+    }
+    .review a:hover { background: rgba(255, 255, 255, 0.12); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
+    .screen { margin-top: 36px; }
+    .screen > h2 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 6px; }
+    .note { color: var(--quiet); font-size: 0.875rem; max-width: 70ch; margin-bottom: 14px; }
+
+    .workspace, .entry, .phone {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid #c5d0dc;
+    }
+
+    .bar, .entry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      min-height: 64px;
+      padding: 8px 16px;
+      background: var(--sheet);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      background: var(--slate);
+      color: #fff;
+      font-size: 0.6875rem;
+      font-weight: 700;
+    }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav { display: flex; gap: 4px; }
+    .nav a {
+      color: var(--quiet);
+      text-decoration: none;
+      min-height: 44px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--motion), border-color var(--motion);
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--green); }
+
+    .locale { display: inline-flex; border: 1px solid var(--line); background: var(--sheet); }
+    .locale button {
+      min-width: 44px;
+      min-height: 40px;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      padding: 0 10px;
+    }
+    .locale button[aria-pressed="true"] { background: var(--slate); color: #fff; }
+
+    .btn {
+      min-height: 44px;
+      border: 0;
+      padding: 0 16px;
+      font-weight: 600;
+      transition: background var(--motion), color var(--motion);
+    }
+    .btn-green { background: var(--green); color: var(--on-green); }
+    .btn-green:hover { background: var(--green-hover); }
+    .btn-line {
+      background: transparent;
+      color: var(--slate);
+      border: 1px solid var(--slate);
+    }
+    .btn-line:hover { background: var(--wash); }
+    .btn-text {
+      background: transparent;
+      color: var(--down);
+      padding: 0;
+      min-height: 44px;
+    }
+    .btn-text:hover { text-decoration: underline; }
+    .btn-block { width: 100%; }
+
+    .desk {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (min-width: 960px) {
+      .desk { grid-template-columns: minmax(0, 1fr) 300px; }
+    }
+
+    .balances {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.85fr;
+      background: var(--sheet);
+      border-bottom: 1px solid var(--line);
+    }
+    .balances article {
+      padding: 16px 18px 18px;
+      border-inline-end: 1px solid var(--line);
+    }
+    .balances article:last-child { border-inline-end: 0; }
+    .place { font-size: 0.875rem; color: var(--quiet); }
+    .figure {
+      margin-top: 8px;
+      font-size: clamp(2.25rem, 4vw, 3.25rem);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+    }
+    .onhand { background: var(--green); color: var(--on-green); }
+    .onhand .place { color: var(--on-green); }
+
+    table { width: 100%; border-collapse: collapse; background: var(--sheet); }
+    th, td {
+      text-align: start;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--quiet);
+      background: var(--paper);
+    }
+    tbody tr { transition: background var(--motion); }
+    tbody tr:hover { background: var(--wash); }
+    .num { text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .sub { display: block; color: var(--quiet); font-size: 0.75rem; font-weight: 400; }
+
+    .tray {
+      background: var(--wash);
+      border-top: 1px solid var(--line);
+      padding: 16px;
+    }
+    @media (min-width: 960px) {
+      .tray { border-top: 0; border-inline-start: 1px solid var(--line); }
+    }
+    .tray h2 { font-size: 1.05rem; font-weight: 600; }
+    .tray .help { margin-top: 4px; color: var(--quiet); font-size: 0.8125rem; }
+    form { display: grid; gap: 12px; margin-top: 14px; }
+    label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--slate); }
+    input, select, textarea {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid #d5dbe0;
+      background: var(--sheet);
+      border-radius: 0;
+      transition: border-color var(--motion), box-shadow var(--motion);
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--slate);
+      box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.16);
+    }
+    .hint { display: block; margin-top: 4px; font-weight: 400; color: var(--quiet); font-size: 0.75rem; }
+
+    .ledger { border-top: 1px solid var(--line); }
+    .ledger h2 {
+      padding: 14px 16px 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      background: var(--sheet);
+    }
+    .status {
+      margin: 12px 16px 0;
+      padding: 10px 12px;
+      background: #d1fae5;
+      color: #064e3b;
+      font-size: 0.875rem;
+    }
+
+    .entry { display: grid; min-height: 560px; }
+    @media (min-width: 840px) {
+      .entry { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    .pitch {
+      background: var(--slate);
+      color: #fff;
+      padding: 28px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 280px;
+    }
+    .pitch h1 {
+      max-width: 10em;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+    .pitch p { max-width: 32ch; color: #e2e8f0; font-size: 1.0625rem; }
+    .pitch-mark { font-weight: 600; }
+    .gate { padding: 28px 24px 36px; display: flex; flex-direction: column; justify-content: center; }
+    .gate h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+    .alert {
+      margin-top: 16px;
+      padding: 10px 12px;
+      background: #fef2f2;
+      color: #991b1b;
+      font-size: 0.875rem;
+    }
+    .gate form { max-width: 360px; }
+
+    .cols { display: grid; }
+    @media (min-width: 860px) {
+      .cols { grid-template-columns: 0.8fr 1.2fr; }
+    }
+    .col { padding: 16px; border-bottom: 1px solid var(--line); }
+    @media (min-width: 860px) {
+      .col + .col { border-bottom: 0; border-inline-start: 1px solid var(--line); }
+    }
+    .col h2 { font-size: 1.05rem; font-weight: 600; }
+    .inline {
+      display: flex;
+      gap: 8px;
+      align-items: end;
+      margin-top: 12px;
+    }
+    .inline label { flex: 1; }
+    .inline input { margin-top: 6px; }
+    .list { margin-top: 8px; }
+    .list-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .list-row input { margin-top: 0; }
+    details { border-bottom: 1px solid var(--line); padding: 4px 0 8px; }
+    summary { min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .muted { color: var(--quiet); font-weight: 400; }
+
+    .pair {
+      display: grid;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 1100px) {
+      .pair { grid-template-columns: minmax(0, 1fr) 390px; }
+    }
+    .phone { width: min(100%, 390px); }
+    .phone .nav { display: none; }
+    .phone .balances { grid-template-columns: 1fr 1fr; }
+    .phone .onhand { grid-column: 1 / -1; border-top: 1px solid rgba(0, 0, 0, 0.12); }
+    .phone .desk-table { display: none; }
+    .lines { background: var(--sheet); }
+    .line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .line strong { font-weight: 600; }
+    .line em { font-style: normal; color: var(--quiet); font-size: 0.8125rem; }
+    .dock {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      background: var(--sheet);
+    }
+    .dock a {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--quiet);
+      font-weight: 600;
+    }
+    .dock a[aria-current="page"] { color: var(--on-green); background: var(--green); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#screens">Skip to screens</a>
+  <header class="review">
+    <div class="review-inner">
+      <p>Preview only. Stock desk, not a landing page. Slate and one green, from the inventory palette. Noto Sans for English, Noto Sans Arabic when the interface is Arabic. Square rules, no drop shadows.</p>
+      <nav aria-label="Preview sections">
+        <a href="#entry">Sign in</a>
+        <a href="#stock">Stock</a>
+        <a href="#catalog">Catalogue</a>
+        <a href="#arabic">Arabic</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="screens">
+    <section class="screen" id="entry">
+      <h2>Sign in</h2>
+      <p class="note">The door is the ledger, not two equal cards. Green is reserved for the action.</p>
+      <div class="entry">
+        <section class="pitch">
+          <div class="pitch-mark">Stock Keeper</div>
+          <div>
+            <h1>Warehouse and market, in one ledger.</h1>
+            <p>Two accounts. Every bottle counted in the store and at the stall.</p>
+          </div>
+        </section>
+        <section class="gate">
+          <div class="tools" style="justify-content:flex-end">
+            <div class="locale" role="group" aria-label="Language">
+              <button type="button" aria-pressed="true">EN</button>
+              <button type="button" lang="ar">عربي</button>
+            </div>
+          </div>
+          <h2>Sign in</h2>
+          <form>
+            <p class="alert" role="alert">Email or password is incorrect.</p>
+            <label>Email
+              <input autocomplete="email" type="email" value="provider@family.local">
+            </label>
+            <label>Password
+              <input autocomplete="current-password" type="password" value="secret">
+            </label>
+            <button class="btn btn-green" type="button">Sign in</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" id="stock">
+      <h2>Stock</h2>
+      <p class="note">On hand is the one green figure. The movement form stays beside the book on a wide screen, and under it on a phone. The narrow column is 390px.</p>
+      <div class="pair">
+        <article class="workspace">
+          <header class="bar">
+            <a class="brand" href="#entry"><span class="mark">SK</span> Stock Keeper</a>
+            <div class="tools">
+              <nav class="nav" aria-label="Workspace">
+                <a href="#stock" aria-current="page">Stock</a>
+                <a href="#catalog">Catalogue</a>
+              </nav>
+              <div class="locale" role="group" aria-label="Language">
+                <button type="button" aria-pressed="true">EN</button>
+                <button type="button" lang="ar">عربي</button>
+              </div>
+              <button class="btn btn-line" type="button">Sign out</button>
+            </div>
+          </header>
+          <p class="status" role="status">Stock movement recorded.</p>
+          <div class="desk">
+            <div class="book">
+              <section class="balances" aria-label="Balances">
+                <article>
+                  <p class="place">Warehouse</p>
+                  <p class="figure">158</p>
+                </article>
+                <article>
+                  <p class="place">Market</p>
+                  <p class="figure">58</p>
+                </article>
+                <article class="onhand">
+                  <p class="place">On hand</p>
+                  <p class="figure">216</p>
+                </article>
+              </section>
+              <table class="desk-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th class="num">Warehouse</th>
+                    <th class="num">Market</th>
+                    <th class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Olive oil 1L</td>
+                    <td class="num">128</td>
+                    <td class="num">47</td>
+                    <td class="num">175</td>
+                  </tr>
+                  <tr>
+                    <td>Rice 5kg</td>
+                    <td class="num">24</td>
+                    <td class="num">11</td>
+                    <td class="num">35</td>
+                  </tr>
+                  <tr>
+                    <td>Mint soap</td>
+                    <td class="num">6</td>
+                    <td class="num">0</td>
+                    <td class="num">6</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <aside class="tray">
+              <h2>Record movement</h2>
+              <p class="help">Each submission creates an immutable ledger entry.</p>
+              <form>
+                <label>Product
+                  <select>
+                    <option>Olive oil 1L</option>
+                    <option>Rice 5kg</option>
+                    <option>Mint soap</option>
+                  </select>
+                </label>
+                <label>Type
+                  <select>
+                    <option>In-Stock</option>
+                    <option>In-Market</option>
+                    <option>Sold</option>
+                    <option>Returned</option>
+                    <option>Lost</option>
+                    <option>Expired</option>
+                    <option>Adjustment</option>
+                  </select>
+                </label>
+                <label>Quantity
+                  <input inputmode="numeric" type="number" value="12">
+                </label>
+                <label>Adjustment direction
+                  <select>
+                    <option>Increase</option>
+                    <option>Decrease</option>
+                  </select>
+                </label>
+                <label>Place
+                  <select>
+                    <option>Warehouse</option>
+                    <option>Market</option>
+                  </select>
+                  <span class="hint">Applies to Lost, Expired, and Adjustment.</span>
+                </label>
+                <label>Expiry (optional)
+                  <input type="date" value="2026-12-18">
+                </label>
+                <label>Occurred at
+                  <input type="datetime-local" value="2026-10-10T09:40">
+                </label>
+                <label>Note
+                  <textarea>Morning delivery, 12 bottles.</textarea>
+                </label>
+                <button class="btn btn-green" type="button">Record movement</button>
+              </form>
+            </aside>
+          </div>
+          <section class="ledger">
+            <h2>Recent ledger entries</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Product</th>
+                  <th>Type</th>
+                  <th>Place</th>
+                  <th class="num">Change</th>
+                  <th>Note</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10 Oct, 09:40</td>
+                  <td>Olive oil 1L</td>
+                  <td>In-Stock</td>
+                  <td>Warehouse</td>
+                  <td class="num up">+12</td>
+                  <td>Morning delivery, 12 bottles.</td>
+                  <td><button class="btn btn-text" type="button">Correct</button></td>
+                </tr>
+                <tr>
+                  <td>9 Oct, 16:15</td>
+                  <td>Olive oil 1L</td>
+                  <td>Sold</td>
+                  <td>Market</td>
+                  <td class="num down">−3</td>
+                  <td>—</td>
+                  <td><button class="btn btn-text" type="button">Correct</button></td>
+                </tr>
+                <tr>
+                  <td>9 Oct, 08:05</td>
+                  <td>Rice 5kg</td>
+                  <td>In-Market<span class="sub">Moved from warehouse</span></td>
+                  <td>Market</td>
+                  <td class="num up">+8</td>
+                  <td>Friday stall.</td>
+                  <td><button class="btn btn-text" type="button">Corrected to 8</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+
+        <article class="phone workspace" aria-label="Stock at 390 pixels">
+          <header class="bar">
+            <a class="brand" href="#entry"><span class="mark">SK</span> Stock Keeper</a>
+            <div class="tools">
+              <div class="locale" role="group" aria-label="Language">
+                <button type="button" aria-pressed="true">EN</button>
+                <button type="button" lang="ar">عربي</button>
+              </div>
+              <button class="btn btn-line" type="button">Sign out</button>
+            </div>
+          </header>
+          <p class="who" style="padding:10px 14px 0;color:var(--quiet);font-size:0.8125rem">Signed in as Nour · Provider</p>
+          <section class="balances" aria-label="Balances">
+            <article>
+              <p class="place">Warehouse</p>
+              <p class="figure">158</p>
+            </article>
+            <article>
+              <p class="place">Market</p>
+              <p class="figure">58</p>
+            </article>
+            <article class="onhand">
+              <p class="place">On hand</p>
+              <p class="figure">216</p>
+            </article>
+          </section>
+          <div class="lines">
+            <article class="line">
+              <div><strong>Olive oil 1L</strong><br><em>Warehouse 128 · Market 47</em></div>
+              <strong class="num">175</strong>
+            </article>
+            <article class="line">
+              <div><strong>Rice 5kg</strong><br><em>Warehouse 24 · Market 11</em></div>
+              <strong class="num">35</strong>
+            </article>
+            <article class="line">
+              <div><strong>Mint soap</strong><br><em>Warehouse 6 · Market 0</em></div>
+              <strong class="num">6</strong>
+            </article>
+            <article class="line">
+              <div><strong>Olive oil 1L</strong><br><em>Sold · Market · 9 Oct, 16:15</em></div>
+              <strong class="num down">−3</strong>
+            </article>
+          </div>
+          <div style="padding:12px 14px 16px;background:var(--wash)">
+            <button class="btn btn-green btn-block" type="button">Record movement</button>
+          </div>
+          <nav class="dock" aria-label="Workspace">
+            <a href="#stock" aria-current="page">Stock</a>
+            <a href="#catalog">Catalogue</a>
+          </nav>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen" id="catalog">
+      <h2>Catalogue</h2>
+      <p class="note">Categories and products share one sheet. Adding a product is the green action. Archive stays a text control.</p>
+      <article class="workspace">
+        <header class="bar">
+          <a class="brand" href="#entry"><span class="mark">SK</span> Stock Keeper</a>
+          <div class="tools">
+            <nav class="nav" aria-label="Workspace">
+              <a href="#stock">Stock</a>
+              <a href="#catalog" aria-current="page">Catalogue</a>
+            </nav>
+            <div class="locale" role="group" aria-label="Language">
+              <button type="button" aria-pressed="true">EN</button>
+              <button type="button" lang="ar">عربي</button>
+            </div>
+            <button class="btn btn-line" type="button">Sign out</button>
+          </div>
+        </header>
+        <div class="cols">
+          <section class="col">
+            <h2>Categories</h2>
+            <form class="inline">
+              <label>Name
+                <input type="text" value="Pantry">
+              </label>
+              <button class="btn btn-line" type="button">Add</button>
+            </form>
+            <div class="list">
+              <div class="list-row">
+                <input type="text" value="Pantry" aria-label="Pantry name">
+                <button class="btn btn-line" type="button">Save</button>
+              </div>
+              <div class="list-row">
+                <input type="text" value="Soap" aria-label="Soap name">
+                <button class="btn btn-line" type="button">Save</button>
+              </div>
+            </div>
+          </section>
+          <section class="col">
+            <h2>Products</h2>
+            <form>
+              <label>Name
+                <input type="text" value="Olive oil 1L">
+              </label>
+              <label>Category
+                <select>
+                  <option>Pantry</option>
+                  <option>Soap</option>
+                </select>
+              </label>
+              <label>Description
+                <textarea>Pressed oil, sold by the bottle.</textarea>
+              </label>
+              <button class="btn btn-green" type="button">Add product</button>
+            </form>
+            <div class="list">
+              <details open>
+                <summary>Olive oil 1L <span class="muted">Pantry</span></summary>
+                <label>Name<input type="text" value="Olive oil 1L"></label>
+                <label>Category
+                  <select><option>Pantry</option></select>
+                </label>
+                <div class="inline">
+                  <button class="btn btn-line" type="button">Save product</button>
+                  <button class="btn btn-text" type="button">Archive product</button>
+                </div>
+              </details>
+              <details>
+                <summary>Mint soap <span class="muted">Soap</span></summary>
+              </details>
+            </div>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen" id="arabic">
+      <h2>Arabic</h2>
+      <p class="note">Same desk, mirrored. Noto Sans Arabic carries the labels and the product names.</p>
+      <article class="workspace" dir="rtl" lang="ar">
+        <header class="bar">
+          <a class="brand" href="#entry"><span class="mark">SK</span> Stock Keeper</a>
+          <div class="tools">
+            <nav class="nav" aria-label="مساحة العمل">
+              <a href="#arabic" aria-current="page">المخزون</a>
+              <a href="#catalog">الكتالوج</a>
+            </nav>
+            <div class="locale" role="group" aria-label="اللغة">
+              <button type="button">EN</button>
+              <button type="button" aria-pressed="true">عربي</button>
+            </div>
+            <button class="btn btn-line" type="button">تسجيل الخروج</button>
+          </div>
+        </header>
+        <div class="desk">
+          <div>
+            <section class="balances" aria-label="الأرصدة">
+              <article>
+                <p class="place">المخزن</p>
+                <p class="figure">١٥٨</p>
+              </article>
+              <article>
+                <p class="place">السوق</p>
+                <p class="figure">٥٨</p>
+              </article>
+              <article class="onhand">
+                <p class="place">المتوفر</p>
+                <p class="figure">٢١٦</p>
+              </article>
+            </section>
+            <table>
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th class="num">المخزن</th>
+                  <th class="num">السوق</th>
+                  <th class="num">الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>زيت زيتون 1 لتر</td>
+                  <td class="num">١٢٨</td>
+                  <td class="num">٤٧</td>
+                  <td class="num">١٧٥</td>
+                </tr>
+                <tr>
+                  <td>أرز 5 كجم</td>
+                  <td class="num">٢٤</td>
+                  <td class="num">١١</td>
+                  <td class="num">٣٥</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="tray">
+            <h2>تسجيل حركة</h2>
+            <p class="help">كل إرسال ينشئ قيدًا ثابتًا في السجل.</p>
+            <form>
+              <label>المنتج
+                <select><option>زيت زيتون 1 لتر</option></select>
+              </label>
+              <label>الكمية
+                <input inputmode="numeric" type="number" value="12">
+              </label>
+              <button class="btn btn-green" type="button">تسجيل الحركة</button>
+            </form>
+          </aside>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

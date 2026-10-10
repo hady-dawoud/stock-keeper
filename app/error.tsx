@@ -29,20 +29,14 @@ export default function ErrorPage({
   }, []);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-red-600">
-        {t(locale, "errors.somethingWentWrong")}
-      </p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950">
-        {t(locale, "errors.pageCouldNotLoad")}
-      </h1>
-      <button
-        className="mt-8 w-fit rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-700"
-        onClick={reset}
-        type="button"
-      >
-        {t(locale, "errors.tryAgain")}
-      </button>
+    <main className="missing">
+      <p className="down">{t(locale, "errors.somethingWentWrong")}</p>
+      <h1>{t(locale, "errors.pageCouldNotLoad")}</h1>
+      <div className="actions">
+        <button className="btn btn-green" onClick={reset} type="button">
+          {t(locale, "errors.tryAgain")}
+        </button>
+      </div>
     </main>
   );
 }
